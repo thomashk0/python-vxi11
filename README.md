@@ -17,12 +17,18 @@ over Ethernet.
 ## Requirements
 
 * Python 2 or Python 3
+* Python 3.13 and newer require the packaged `py-xdrlib` dependency
 
 ## Installation
 
 Extract and run
 
-    # python setup.py install
+    python -m pip install .
+
+For development and tests, use:
+
+    .venv/bin/python -m pip install -e ".[test]"
+    .venv/bin/python -m pytest
 
 ## Usage examples
 
@@ -67,4 +73,3 @@ and:
     instr = vxi11.Instrument("TCPIP::192.168.1.201::usb0[2391::6056::MY********::0]::INSTR")
     print(instr.ask("*IDN?"))
     # returns 'AGILENT TECHNOLOGIES,MSO-X 3014A,MY********,02.35.2013061800'
-

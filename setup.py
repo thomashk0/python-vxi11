@@ -43,10 +43,15 @@ instrument control protocol for controlling VXI11 and LXI compatible instruments
         'Programming Language :: Python :: 3'
         ],
     packages = ['vxi11'],
+    install_requires=[
+        "py-xdrlib>=4.0.2; python_version >= '3.13'",
+    ],
+    extras_require={
+        'test': ['pytest'],
+    },
     entry_points = {
         'console_scripts': [
             'vxi11-cli = vxi11.cli:main',
         ],
     },
 )
-
