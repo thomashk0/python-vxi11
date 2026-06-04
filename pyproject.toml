@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-vxi11"
+description = "Python VXI-11 driver for controlling instruments over Ethernet"
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.9"
+license = { text = "MIT License" }
+authors = [
+    { name = "Alex Forencich", email = "alex@alexforencich.com" },
+]
+keywords = ["VXI", "LXI", "measurement", "instrument"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Interface Engine/Protocol Translator",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Hardware :: Hardware Drivers",
+    "Topic :: System :: Networking",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dynamic = ["version"]
+dependencies = [
+    "py-xdrlib>=4.0.2; python_version >= '3.13'",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+vxi11-cli = "vxi11.cli:main"
+
+[project.urls]
+Homepage = "http://alexforencich.com/wiki/en/python-vxi11/start"
+Download = "http://github.com/python-ivi/python-vxi11/tarball/master"
+Repository = "https://github.com/python-ivi/python-vxi11"
+
+[tool.setuptools]
+packages = ["vxi11"]
+
+[tool.setuptools.dynamic]
+version = { attr = "vxi11.version.__version__" }
