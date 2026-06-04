@@ -1,5 +1,8 @@
 # Python VXI-11 Readme
 
+**IMPORTANT**: this is a fork of [python-vxi11](https://github.com/python-ivi/python-vxi11) package which is not maintained anymore.
+It was modified to support Python>=3.13, removed compatibility with Python 2 and modernized the packaging a little bit.
+
 For more information and updates:
 http://alexforencich.com/wiki/en/python-vxi11/start
 

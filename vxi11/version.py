@@ -1,1 +1,3 @@
-__version__ = "0.9"
+from importlib.metadata import version
+
+__version__ = version("python-vxi11")
