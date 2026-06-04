@@ -38,7 +38,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest"]
+test = ["pytest", "ruff"]
 
 [project.scripts]
 vxi11-cli = "vxi11.cli:main"
@@ -53,3 +53,23 @@ packages = ["vxi11"]
 
 [tool.setuptools.dynamic]
 version = { attr = "vxi11.version.__version__" }
+
+[tool.ruff]
+extend-exclude = ["doc/"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "B",
+    "SIM",
+    "I",
+]
+ignore = [
+     "E501",
+]
+#     "SIM108",
+#     "SIM102",
+#     "SIM103",
+#     "SIM105",
+# ]

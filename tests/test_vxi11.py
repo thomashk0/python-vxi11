@@ -2,6 +2,7 @@
 
 from vxi11.vxi11 import parse_visa_resource_string
 
+
 def test_parse_visa_resource_string():
     f = parse_visa_resource_string
 

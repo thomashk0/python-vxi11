@@ -19,10 +19,11 @@ Original source: http://svn.python.org/projects/python/trunk/Demo/rpc/rpc.py
 
 """
 
-import xdrlib
-import socket
 import os
+import socket
 import struct
+import sys
+import xdrlib
 
 RPCVERSION = 2
 
@@ -53,11 +54,24 @@ AUTH_REJECTEDVERF = 4  # verifier expired or replayed
 AUTH_TOOWEAK      = 5  # rejected for security reasons
 
 # Exceptions
-class RPCError(Exception): pass
-class RPCBadFormat(RPCError): pass
-class RPCBadVersion(RPCError): pass
-class RPCGarbageArgs(RPCError): pass
-class RPCUnpackError(RPCError): pass
+class RPCError(Exception):
+    pass
+
+
+class RPCBadFormat(RPCError):
+    pass
+
+
+class RPCBadVersion(RPCError):
+    pass
+
+
+class RPCGarbageArgs(RPCError):
+    pass
+
+
+class RPCUnpackError(RPCError):
+    pass
 
 def make_auth_null():
     return b''
@@ -176,10 +190,7 @@ class Client:
         if pack_func:
             pack_func(args)
         self.do_call()
-        if unpack_func:
-            result = unpack_func()
-        else:
-            result = None
+        result = unpack_func() if unpack_func else None
         self.unpacker.done()
         return result
 
@@ -217,7 +228,8 @@ class Client:
 
 def sendfrag(sock, last, frag):
     x = len(frag)
-    if last: x = x | 0x80000000
+    if last:
+        x = x | 0x80000000
     header = struct.pack(">I", x)
     sock.sendall(header + frag)
 
@@ -235,7 +247,8 @@ def recvfrag(sock):
     frag = bytearray()
     while len(frag) < n:
         buf = sock.recv(n - len(frag))
-        if not buf: raise EOFError
+        if not buf:
+            raise EOFError
         frag.extend(buf)
     return last, frag
 
@@ -313,8 +326,10 @@ class RawUDPClient(Client):
                 r, w, x = select(r, w, x, timeout)
             if self.sock not in r:
                 count = count - 1
-                if count < 0: raise RPCError('timeout')
-                if timeout < 25: timeout = timeout *2
+                if count < 0:
+                    raise RPCError('timeout')
+                if timeout < 25:
+                    timeout = timeout *2
 ##                              print 'RESEND', timeout, count
                 self.sock.send(call)
                 continue
@@ -572,7 +587,7 @@ class BroadcastUDPClient(Client):
             self.unpack_func = unpack_func
         self.replies = []
         packed_args = self.packer.get_buf()
-        dummy_replies = self.pmap.Callit( \
+        self.pmap.Callit( \
                 (self.prog, self.vers, proc, packed_args))
         return self.replies
 
@@ -648,8 +663,8 @@ class Server:
         except AttributeError:
             self.packer.pack_uint(PROC_UNAVAIL)
             return self.packer.get_buf()
-        cred = self.unpacker.unpack_auth()
-        verf = self.unpacker.unpack_auth()
+        self.unpacker.unpack_auth()
+        self.unpacker.unpack_auth()
         try:
             meth() # Unpack args, call turn_around(), pack reply
         except (EOFError, RPCGarbageArgs):
@@ -666,7 +681,7 @@ class Server:
         try:
             self.unpacker.done()
         except RuntimeError:
-            raise RPCGarbageArgs
+            raise RPCGarbageArgs from None
         self.packer.pack_uint(SUCCESS)
 
     def handle_0(self): # Handle NULL message
@@ -717,7 +732,6 @@ class TCPServer(Server):
 
     def forksession(self, connection):
         # Like session but forks off a subprocess
-        import os
         # Wait for deceased children
         try:
             while 1:
@@ -765,14 +779,16 @@ class UDPServer(Server):
 
 def test(host = ''):
     pmap = UDPPortMapperClient(host)
-    list = pmap.dump()
-    list.sort()
-    for prog, vers, prot, port in list:
+    mappings = pmap.dump()
+    mappings.sort()
+    for prog, vers, prot, port in mappings:
         st = "%d %d " % (prog, vers)
-        if prot == IPPROTO_TCP: st += "tcp "
-        elif prot == IPPROTO_UDP: st += "udp "
-        else: st += "%d " % prot
+        if prot == IPPROTO_TCP:
+            st += "tcp "
+        elif prot == IPPROTO_UDP:
+            st += "udp "
+        else:
+            st += "%d " % prot
         st += "%d" % port
         print(st)
-
 

@@ -28,10 +28,9 @@
 #
 
 import argparse
-import time
-import sys
 import logging
-import readline
+import sys
+import time
 
 from . import __version__
 from .vxi11 import Instrument, Vxi11Exception

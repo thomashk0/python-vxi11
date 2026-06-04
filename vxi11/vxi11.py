@@ -24,11 +24,12 @@ THE SOFTWARE.
 
 """
 
-from . import rpc
 import random
 import re
 import struct
 import time
+
+from . import rpc
 
 # VXI-11 RPC constants
 
@@ -514,9 +515,9 @@ def list_devices(ip=None, timeout=1):
         pmap.set_timeout(timeout)
         resp = pmap.get_port((DEVICE_CORE_PROG, DEVICE_CORE_VERS, rpc.IPPROTO_TCP, 0))
 
-        l = [r[1][0] for r in resp if r[0] > 0]
+        discovered_hosts = [r[1][0] for r in resp if r[0] > 0]
 
-        hosts.extend(l)
+        hosts.extend(discovered_hosts)
 
     return sorted(hosts, key=lambda ip: tuple(int(part) for part in ip.split('.')))
 
@@ -532,14 +533,14 @@ def list_resources(ip=None, timeout=1):
             instr = Instrument(host)
             instr.open()
             res.append("TCPIP::%s::INSTR" % host)
-        except:
+        except Exception:
             try:
                 # try connecting as a GPIB interface
                 intf_dev = InterfaceDevice(host)
                 # enumerate connected devices
                 devs = intf_dev.find_listeners()
                 res.extend(['TCPIP::%s::gpib0,%d::INSTR' % (host, d) for d in devs])
-            except:
+            except Exception:
                 # if that fails, just list the host
                 res.append("TCPIP::%s::INSTR" % host)
 
@@ -824,8 +825,6 @@ class Device:
         "Send unlock command"
         if self.link is None:
             self.open()
-
-        flags = 0
 
         error = self.client.device_unlock(self.link)
 

@@ -24,7 +24,14 @@ THE SOFTWARE.
 
 """
 
-__all__ = ["vxi11"]
+__all__ = [
+    "vxi11",
+    "__version__",
+    "Instrument",
+    "InterfaceDevice",
+    "list_devices",
+    "list_resources",
+]
 
 from .version import __version__
 from .vxi11 import Instrument, InterfaceDevice, list_devices, list_resources
