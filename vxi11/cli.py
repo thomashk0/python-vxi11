@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 #
 # Simple VXI-11 commandline interface
 #
@@ -27,17 +27,14 @@
 # ends in '?' the response is received.
 #
 
+import argparse
 import time
 import sys
 import logging
 import readline
-from optparse import OptionParser
 
 from . import __version__
 from .vxi11 import Instrument, Vxi11Exception
-
-try: input = raw_input
-except NameError: pass
 
 LOCAL_COMMANDS = {
         '%SLEEP': (1, 1, lambda a: time.sleep(float(a[0])/1000)),
@@ -55,19 +52,21 @@ def process_local_command(cmd):
         print('Unknown command "%s"' % cmd)
 
 def main():
-    usage = 'usage: %prog [options] <host> [<name>]'
-    parser = OptionParser(usage=usage)
-    parser.add_option('-d', action='store_true', dest='debug',
+    parser = argparse.ArgumentParser(
+            usage='%(prog)s [options] <host> [<name>]')
+    parser.add_argument('-d', action='store_true', dest='debug',
             help='enable debug messages')
-    parser.add_option('-v', action='store_true', dest='verbose',
+    parser.add_argument('-v', action='store_true', dest='verbose',
             help='be more verbose')
-    parser.add_option('-V', action='store_true', dest='version',
+    parser.add_argument('-V', action='store_true', dest='version',
             help='show version')
-    parser.add_option('--always-check-esr', action='store_true',
+    parser.add_argument('--always-check-esr', action='store_true',
             dest='check_esr',
             help='Check the error status register after every command')
+    parser.add_argument('args', nargs='*', metavar='host')
 
-    (options, args) = parser.parse_args()
+    options = parser.parse_args()
+    args = options.args
 
     if options.version:
         print('vxi11-cli v%s' % (__version__,))

@@ -25,14 +25,15 @@ See also:
 
 Features
 ========
-- Supports Python 2 and Python 3
+- Supports Python 3.9 and newer
 - Pure Python
 - Highly portable
 - Communicates with instruments over the VXI11 TCP/IP instrument control protocol
 
 Requirements
 ============
-- Python 2 or Python 3
+- Python 3.9 or newer
+- Python 3.13 and newer require the packaged ``py-xdrlib`` dependency
 
 
 Installation
@@ -45,7 +46,7 @@ From source
 ~~~~~~~~~~~
 Download the archive, extract, and run::
 
-    python setup.py install
+    python -m pip install .
 
 Packages
 ~~~~~~~~
@@ -53,4 +54,3 @@ There are also packaged versions for some Linux distributions:
 
 Arch Linux
     Python VXI11 is available under the name "python-vxi11-git" in the AUR.
-

@@ -16,7 +16,7 @@ over Ethernet.
 
 ## Requirements
 
-* Python 2 or Python 3
+* Python 3.9 or newer
 * Python 3.13 and newer require the packaged `py-xdrlib` dependency
 
 ## Installation

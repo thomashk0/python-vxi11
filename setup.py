@@ -1,14 +1,6 @@
-
-from __future__ import with_statement
-
-# http://docs.python.org/distutils/
-# http://packages.python.org/distribute/
-try:
-    from setuptools import setup
-except:
-    from distutils.core import setup
-
 import os.path
+
+from setuptools import setup
 
 version_py = os.path.join(os.path.dirname(__file__), 'vxi11', 'version.py')
 with open(version_py, 'r') as f:
@@ -39,9 +31,16 @@ instrument control protocol for controlling VXI11 and LXI compatible instruments
         'Topic :: Software Development :: Libraries :: Python Modules',
         'Topic :: System :: Hardware :: Hardware Drivers',
         'Topic :: System :: Networking',
-        'Programming Language :: Python :: 2',
-        'Programming Language :: Python :: 3'
+        'Programming Language :: Python :: 3',
+        'Programming Language :: Python :: 3 :: Only',
+        'Programming Language :: Python :: 3.9',
+        'Programming Language :: Python :: 3.10',
+        'Programming Language :: Python :: 3.11',
+        'Programming Language :: Python :: 3.12',
+        'Programming Language :: Python :: 3.13',
+        'Programming Language :: Python :: 3.14',
         ],
+    python_requires='>=3.9',
     packages = ['vxi11'],
     install_requires=[
         "py-xdrlib>=4.0.2; python_version >= '3.13'",

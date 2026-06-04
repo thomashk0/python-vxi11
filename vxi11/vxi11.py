@@ -131,8 +131,8 @@ def parse_visa_resource_string(resource_string):
     # TCPIP0::10.0.0.1::gpib,5::INSTR
     # TCPIP0::10.0.0.1::usb0::INSTR
     # TCPIP0::10.0.0.1::usb0[1234::5678::MYSERIAL::0]::INSTR
-    m = re.match('^(?P<prefix>(?P<type>TCPIP)\d*)(::(?P<arg1>[^\s:]+))'
-            '(::(?P<arg2>[^\s:]+(\[.+\])?))?(::(?P<suffix>INSTR))$',
+    m = re.match(r'^(?P<prefix>(?P<type>TCPIP)\d*)(::(?P<arg1>[^\s:]+))'
+            r'(::(?P<arg2>[^\s:]+(\[.+\])?))?(::(?P<suffix>INSTR))$',
             resource_string, re.I)
 
     if m is not None:
@@ -546,7 +546,7 @@ def list_resources(ip=None, timeout=1):
     return res
 
 
-class Device(object):
+class Device:
     "VXI-11 device interface client"
     def __init__(self, host, name = None, client_id = None, term_char = None):
         "Create new VXI-11 device object"
@@ -852,7 +852,7 @@ class InterfaceDevice(Device):
         if name is None:
             name = "gpib0"
 
-        super(InterfaceDevice, self).__init__(host, name, client_id, term_char)
+        super().__init__(host, name, client_id, term_char)
 
         self._bus_address = 0
 
@@ -864,7 +864,7 @@ class InterfaceDevice(Device):
         if ',' in self.name:
             raise Vxi11Exception("Cannot specify address for InterfaceDevice")
 
-        super(InterfaceDevice, self).open()
+        super().open()
 
         self._bus_address = self.get_bus_address()
 
@@ -1207,4 +1207,3 @@ class Instrument(Device):
 
         if error:
             raise Vxi11Exception(error, 'local')
-
