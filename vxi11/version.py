@@ -1,3 +1,3 @@
 from importlib.metadata import version
 
-__version__ = version("python-vxi11")
+__version__ = version("secbench-vxi11")

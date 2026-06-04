@@ -3,7 +3,7 @@ requires = ["setuptools>=61", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "python-vxi11"
+name = "secbench-vxi11"
 description = "Python VXI-11 driver for controlling instruments over Ethernet"
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.9"
